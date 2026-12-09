@@ -1,0 +1,4 @@
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^vitrine/?$ / [R=302,L]
+RewriteRule ^(?:connexion|choix-hotel|premiere-connexion|chambres|etat|gestion|controle|controles|dernier-controle|recontrole|nettoyage|communication|stock|taches|planning|pointage|compte|reglages|equipe|alertes|anomalies|aide|ia|base|plateforme)(?:/.*)?$ https://app.myhotelcopilot.com%{REQUEST_URI} [R=302,L,NE]
