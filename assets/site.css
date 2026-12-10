@@ -257,8 +257,8 @@
 .vitrine .vitrine-legales { max-width: 48rem; margin-inline: auto; padding-block: clamp(2.5rem, 5vw, 4rem); }
 .vitrine .vitrine-legales .eyebrow { margin-bottom: .55rem; }
 .vitrine .vitrine-legales h1 { font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 .55rem; }
-.vitrine .vitrine-legales h2 { font-size: 1.05rem; line-height: 1.35; letter-spacing: -.015em; margin: 1.85rem 0 .5rem; }
-.vitrine .vitrine-legales h2:first-of-type { margin-top: 1.5rem; }
+.vitrine .vitrine-legales h2 { font-size: 1.05rem; line-height: 1.35; letter-spacing: -.015em; margin: 2.35rem 0 .65rem; padding-top: 1.35rem; border-top: 1px solid var(--border); }
+.vitrine .vitrine-legales h2:first-of-type { margin-top: 1.25rem; padding-top: 0; border-top: none; }
 .vitrine .vitrine-legales p, .vitrine .vitrine-legales li { font-size: .885rem; line-height: 1.62; color: var(--vert); }
 .vitrine .vitrine-legales p { margin: 0 0 .7rem; }
 .vitrine .vitrine-legales ul { margin: 0 0 .7rem; padding-left: 1.15rem; }
