@@ -254,16 +254,17 @@
 }
 
 /* Pages légales */
-.vitrine-legales main { max-width: 52rem; padding-block: 2.5rem 3.5rem; }
-.vitrine-legales h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -.04em; margin: 0 0 .75rem; }
-.vitrine-legales h2 { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.3; letter-spacing: -.02em; margin: 2.25rem 0 .6rem; }
-.vitrine-legales h2:first-of-type { margin-top: 1.75rem; }
-.vitrine-legales p, .vitrine-legales li { font-size: .92rem; line-height: 1.65; color: var(--vert); }
-.vitrine-legales p { margin: 0 0 .75rem; }
-.vitrine-legales ul { margin: 0 0 .75rem; padding-left: 1.25rem; }
-.vitrine-legales li { margin-bottom: .35rem; }
-.vitrine-legales a { color: var(--accent-fort); text-decoration: underline; text-underline-offset: .18em; }
-.vitrine-legales strong { color: var(--texte); }
+.vitrine .vitrine-legales { max-width: 48rem; margin-inline: auto; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.vitrine .vitrine-legales .eyebrow { margin-bottom: .55rem; }
+.vitrine .vitrine-legales h1 { font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 .55rem; }
+.vitrine .vitrine-legales h2 { font-size: 1.05rem; line-height: 1.35; letter-spacing: -.015em; margin: 1.85rem 0 .5rem; }
+.vitrine .vitrine-legales h2:first-of-type { margin-top: 1.5rem; }
+.vitrine .vitrine-legales p, .vitrine .vitrine-legales li { font-size: .885rem; line-height: 1.62; color: var(--vert); }
+.vitrine .vitrine-legales p { margin: 0 0 .7rem; }
+.vitrine .vitrine-legales ul { margin: 0 0 .7rem; padding-left: 1.15rem; }
+.vitrine .vitrine-legales li { margin-bottom: .3rem; }
+.vitrine .vitrine-legales a { color: var(--accent-fort); text-decoration: underline; text-underline-offset: .18em; }
+.vitrine .vitrine-legales strong { color: var(--texte); }
 
 .legale-tableau { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: .35rem; }
 .legale-tableau table { width: 100%; min-width: 32rem; }
