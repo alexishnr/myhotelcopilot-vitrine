@@ -23,7 +23,11 @@
     --vitrine-espace: clamp(3.75rem, 7.5vw, 7rem);
     background: var(--page);
     color: var(--texte);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
+  .vitrine main { flex: 1; }
   .vitrine .shell { max-width: 77rem; }
   .vitrine main { max-width: none; padding: 0; margin: 0; }
   .vitrine h1, .vitrine h2, .vitrine h3, .vitrine p { margin: 0; }
