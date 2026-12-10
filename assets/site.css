@@ -171,7 +171,7 @@
   .vitrine-tarifs table :is(th,td) { text-align: start; padding: .62rem .4rem; white-space: normal; border-bottom: 1px solid var(--border); }
   .vitrine-tarifs table td:last-child { color: var(--vert); font-weight: 800; }
   .vitrine-tarifs table + p { margin-top: .65rem; }
-  .vitrine .vitrine-fondateur { padding: clamp(1rem, 3vw, 1.7rem); margin: 1.25rem 0 0; background: var(--surface-alt); }
+  .vitrine .vitrine-fondateur { padding: clamp(1rem, 3vw, 1.7rem); margin: 2rem 0 0; background: var(--surface-alt); }
   .vitrine-fondateur .vitrine-bouton { margin-top: 1rem; }
   .vitrine-fondateur ul { padding-inline-start: 1.2em; }
   .vitrine-faq details { border-bottom: 1px solid var(--border); }
