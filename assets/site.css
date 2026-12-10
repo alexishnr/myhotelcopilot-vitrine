@@ -79,7 +79,10 @@
   }
   .vitrine a.vitrine-bouton.secondary { background: var(--surface); color: var(--texte); border-color: var(--border); }
   .vitrine-menu { display: none; position: relative; }
-  .vitrine-menu summary { display: flex; align-items: center; cursor: pointer; font-size: .87rem; font-weight: 700; }
+  .vitrine-menu summary { display: flex; align-items: center; justify-content: center; gap: .45rem;
+    min-inline-size: 44px; cursor: pointer; font-size: .87rem; font-weight: 700; list-style: none; }
+  .vitrine-menu summary::-webkit-details-marker { display: none; }
+  .vitrine-burger { flex: none; color: var(--texte); }
   .vitrine-menu nav {
     position: absolute;
     z-index: 2;
@@ -92,6 +95,13 @@
     box-shadow: var(--ombre);
   }
   .vitrine-menu nav a { display: flex; align-items: center; padding-inline: .65rem; font-size: .9rem; }
+  .vitrine-menu nav a.vitrine-menu-lisere {
+    margin-top: .35rem;
+    padding-top: .55rem;
+    border-top: 1px solid var(--border);
+    color: var(--texte);
+    font-weight: 700;
+  }
   .vitrine-intro { padding-block: clamp(2rem, 5vw, 5rem); }
   .vitrine-intro-grille { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); }
   .vitrine .hero { margin: 0; }
@@ -168,10 +178,13 @@
   .vitrine-champs small { color: var(--muted); font-weight: 500; }
   .vitrine .vitrine-succes { color: var(--ok-texte); }
   .vitrine .vitrine-erreur { color: var(--danger-texte); }
-  .vitrine-pied { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; padding-block: 1.25rem max(1.25rem, env(safe-area-inset-bottom)); }
+  .vitrine-pied { display: grid; gap: .9rem; padding-block: 1.25rem max(1.25rem, env(safe-area-inset-bottom)); }
+  .vitrine-pied-haut { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
   .vitrine-pied nav { flex-wrap: wrap; }
   @media (max-width: 60rem) {
     .vitrine .vitrine-nav, .vitrine a.vitrine-cta-entete { display: none; }
+    /* Connexion vit dans le burger sur mobile : pas de doublon dans la barre. */
+    .vitrine-acces > a.vitrine-connexion { display: none; }
     .vitrine-menu { display: block; }
     .vitrine-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -190,5 +203,50 @@
     .vitrine-barre, .vitrine-acces { gap: .55rem; }
     .vitrine :is(.vitrine-modules, .vitrine-champs) { grid-template-columns: minmax(0, 1fr); }
     .vitrine-tarifs table { font-size: .76rem; }
+  }
+
+  /* ===== Scroll : revelation mot a mot ===== */
+  [data-mots] .vitrine-mot { opacity: .22; transition: opacity .18s linear; }
+  [data-mots] .vitrine-mot[data-vu] { opacity: 1; }
+
+  /* ===== Scroll : colonne de titre collante (#fonctionnalites) ===== */
+  @media (min-width: 61rem) {
+    #fonctionnalites {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 1.4rem clamp(1.5rem, 6vw, 6rem);
+    }
+    .vitrine-colonne-fixe { position: sticky; top: 6rem; align-self: start; }
+    .vitrine-colonne-defile { min-width: 0; }
+    #fonctionnalites .vitrine-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* ===== Scroll : apparition des blocs ===== */
+  .vitrine-anime {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .vitrine-anime.vitrine-anime-vu { opacity: 1; transform: none; }
+
+  /* ===== Scroll : sommaire lateral ===== */
+  .vitrine-sommaire { display: none; }
+  @media (min-width: 90rem) {
+    .vitrine-sommaire {
+      display: flex; flex-direction: column; align-items: flex-end; gap: .1rem;
+      position: fixed; right: .75rem; top: 50%; transform: translateY(-50%); z-index: 3;
+    }
+    .vitrine-sommaire a {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: flex-end;
+      color: var(--muted); font-size: .75rem; font-weight: 650; text-align: right;
+    }
+    .vitrine-sommaire a[aria-current] { color: var(--texte); font-weight: 800; }
+  }
+
+  /* ===== Mouvement reduit ===== */
+  @media (prefers-reduced-motion: reduce) {
+    [data-mots] .vitrine-mot { opacity: 1 !important; transition: none; }
+    .vitrine-anime { opacity: 1 !important; transform: none !important; transition: none; }
   }
 }

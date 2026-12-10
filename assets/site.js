@@ -18,7 +18,7 @@ form.addEventListener('submit', async event => {
   button.textContent = 'Envoi en cours…';
   status.hidden = true;
   try {
-    const response = await fetch(app + '/api/demandes-demo', {
+    const response = await fetch('/api/demandes-demo.php', {
       method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.fromEntries(new FormData(form))), signal: AbortSignal.timeout(15000)
     });
@@ -37,3 +37,99 @@ form.addEventListener('submit', async event => {
     button.textContent = 'Envoyer ma demande';
   }
 });
+
+
+/* ===== Effets de scroll (vitrine) ===== */
+const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/*1. Revelation mot a mot — progressive enhancement :
+   le texte reste lisible si le JS ne s execute pas. */
+const paraProbleme = document.querySelector('.vitrine-probleme p');
+if (paraProbleme && !mouvementReduit) {
+  const mots = paraProbleme.textContent.trim().split(/\s+/);
+  paraProbleme.textContent = '';
+  paraProbleme.setAttribute('data-mots', '');
+  mots.forEach((mot, i) => {
+    const span = document.createElement('span');
+    span.className = 'vitrine-mot';
+    span.textContent = mot;
+    paraProbleme.append(span);
+    if (i < mots.length - 1) paraProbleme.append(' ');
+  });
+}
+
+/*2. Sommaire : section active = derniere dont le haut a depasse40 % de l ecran. */
+const liensSommaire = Array.from(document.querySelectorAll('.vitrine-sommaire a'));
+const sectionsSommaire = liensSommaire
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+
+let enAttente = false;
+const majMots = (para, cible) => {
+  const r = cible.getBoundingClientRect();
+  const vh = window.innerHeight || 1;
+  const progression = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+  const liste = para.querySelectorAll('.vitrine-mot');
+  const visibles = Math.round(progression * liste.length);
+  liste.forEach((mot, i) => {
+    if (i < visibles) mot.setAttribute('data-vu', '');
+    else mot.removeAttribute('data-vu');
+  });
+};
+const majSommaire = () => {
+  if (!sectionsSommaire.length) return;
+  const seuil = (window.innerHeight || 1) * 0.4;
+  let actif = sectionsSommaire[0];
+  sectionsSommaire.forEach(section => {
+    if (section.getBoundingClientRect().top <= seuil) actif = section;
+  });
+  liensSommaire.forEach(a => {
+    const cible = document.querySelector(a.getAttribute('href'));
+    if (cible && cible === actif) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+};
+const peindre = () => {
+  enAttente = false;
+  if (paraProbleme && !mouvementReduit && paraProbleme.hasAttribute('data-mots')) {
+    majMots(paraProbleme, paraProbleme.closest('.vitrine-probleme'));
+  }
+  majSommaire();
+};
+const demanderPeinture = () => {
+  if (enAttente) return;
+  enAttente = true;
+  requestAnimationFrame(peindre);
+};
+window.addEventListener('scroll', demanderPeinture, { passive: true });
+window.addEventListener('resize', demanderPeinture, { passive: true });
+demanderPeinture();
+
+/*3. Apparition des blocs au fil du scroll (desktop et mobile).
+   Les classes ne sont posees que si le JS tourne : sans JS, tout reste lisible. */
+if (!mouvementReduit && 'IntersectionObserver' in window) {
+  const blocs = document.querySelectorAll([
+    '.vitrine-titre',
+    '.vitrine-modules > article',
+    '.vitrine-copilote',
+    '#equipes .vitrine-equipes > div',
+    '#equipes dl > div',
+    '.vitrine-jour li',
+    '.vitrine-fondateur',
+    '#tarifs table',
+    '.vitrine-faq details',
+    '.vitrine-demo-grille > div'
+  ].join(', '));
+  const observateur = new IntersectionObserver(entrees => {
+    entrees.forEach(entree => {
+      if (!entree.isIntersecting) return;
+      entree.target.classList.add('vitrine-anime-vu');
+      observateur.unobserve(entree.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  blocs.forEach((bloc, i) => {
+    bloc.classList.add('vitrine-anime');
+    bloc.style.transitionDelay = ((i % 4) * 70) + 'ms';
+    observateur.observe(bloc);
+  });
+}
