@@ -93,5 +93,10 @@
 <div hidden="">
 <label>Site internet<input tabindex="-1" autocomplete="off" name="siteInternet"></label></div><p class="vitrine-note" id="confidentialite-demo">Vos coordonnées servent à traiter votre demande et à organiser la démonstration.</p>
 <div class="actions"><button type="submit">Envoyer ma demande</button></div><p id="reponse" role="status" hidden=""></p></form></div></section></main>
-<footer class="shell vitrine-pied"><div class="vitrine-pied-haut"><a class="vitrine-marque" href="#haut"><img width="32" height="32" alt="" src="assets/copilot.svg">My Hotel Copilot</a><nav aria-label="Pied de page"><a href="#demo">Contact</a><a href="#confidentialite-demo">Confidentialité</a></nav></div></footer></div></body>
+<footer class="shell vitrine-pied"><div class="vitrine-pied-haut"><a class="vitrine-marque" href="#haut"><img width="32" height="32" alt="" src="assets/copilot.svg">My Hotel Copilot</a><nav aria-label="Pied de page"><a href="#demo">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité</a></nav></div></footer></div>
+<div id="bandau-cookies" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--surface);border-top:1px solid var(--border);padding:1rem 1.5rem;box-shadow:var(--ombre)"><div style="max-width:77rem;margin-inline:auto;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><p style="margin:0;font-size:.88rem;flex:1 1 20rem">Ce site utilise uniquement des cookies strictement nécessaires à son fonctionnement. <a href="confidentialite.html#cookies" style="text-decoration:underline">En savoir plus</a></p><div style="display:flex;gap:.6rem"><button id="cookies-accepter" style="min-height:44px">Compris</button></div></div></div>
+<script>
+(function(){try{if(!localStorage.getItem("cookies-ok")){document.getElementById("bandau-cookies").hidden=false;document.getElementById("cookies-accepter").addEventListener("click",function(){localStorage.setItem("cookies-ok","1");document.getElementById("bandau-cookies").hidden=true})}}catch(e){}})();
+</script>
+</body>
 </html>
