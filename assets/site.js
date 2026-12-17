@@ -133,3 +133,67 @@ if (!mouvementReduit && 'IntersectionObserver' in window) {
     observateur.observe(bloc);
   });
 }
+
+/* L’aperçu reste silencieux. Le film n’est chargé qu’à la demande. */
+const film = document.querySelector('.film');
+const presentation = document.getElementById('presentation');
+if (film && presentation && typeof presentation.showModal === 'function') {
+  const ouvrir = film.querySelector('.film-ouvrir');
+  const apercu = film.querySelector('video');
+  const pause = film.querySelector('button');
+  const video = presentation.querySelector('video');
+  const mouvement = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let suspendu = false;
+  ouvrir.setAttribute('aria-haspopup', 'dialog');
+  ouvrir.setAttribute('aria-controls', presentation.id);
+
+  function actualiserApercu() {
+    if (!visible || suspendu || document.hidden || presentation.open ||
+        mouvement.matches || navigator.connection?.saveData) {
+      apercu.pause();
+      return;
+    }
+    if (!apercu.src) apercu.src = apercu.dataset.src;
+    apercu.play().catch(() => { /* La vignette reste cliquable. */ });
+  }
+  apercu.addEventListener('playing', () => { pause.hidden = false; });
+  pause.addEventListener('click', () => {
+    suspendu = !suspendu;
+    pause.classList.toggle('en-pause', suspendu);
+    pause.setAttribute('aria-label', suspendu ? 'Reprendre l’aperçu' : 'Mettre l’aperçu en pause');
+    actualiserApercu();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entree]) => {
+      visible = entree.isIntersecting;
+      actualiserApercu();
+    }).observe(film);
+  }
+  document.addEventListener('visibilitychange', actualiserApercu);
+  mouvement.addEventListener('change', () => {
+    pause.hidden = mouvement.matches || !apercu.src;
+    actualiserApercu();
+  });
+
+  ouvrir.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    presentation.showModal();
+    actualiserApercu();
+    presentation.querySelector('p').hidden = true;
+    video.src = ouvrir.href;
+    video.play().catch(() => { /* Les commandes natives restent accessibles. */ });
+  });
+  video.addEventListener('error', () => { presentation.querySelector('p').hidden = false; });
+  presentation.addEventListener('click', event => {
+    if (event.target === presentation) presentation.close();
+  });
+  presentation.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    ouvrir.focus({ preventScroll: true });
+    actualiserApercu();
+  });
+}

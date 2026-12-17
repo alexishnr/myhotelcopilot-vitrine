@@ -107,7 +107,7 @@
     font-weight: 700;
   }
   .vitrine-intro { padding-block: clamp(2rem, 5vw, 5rem); }
-  .vitrine-intro-grille { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); }
+  .vitrine-intro-grille { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr); align-items: center; gap: .65rem clamp(1.5rem, 5vw, 4.5rem); }
   .vitrine .hero { margin: 0; }
   .vitrine .hero .actions { margin-block: 1.45rem .7rem; }
   .vitrine .vitrine-lead { max-width: 34rem; font-size: clamp(1rem, 1.4vw, 1.18rem); color: var(--muted); }
@@ -138,7 +138,7 @@
     .vitrine-fiche-visuels img.vitrine-photo-mobile { width: min(60%, 12rem); justify-self: center; }
   }
   .vitrine-conversation figcaption, .vitrine-fiche figcaption { color: var(--muted); font-size: .8rem; }
-  .vitrine-section { padding-block: var(--vitrine-espace); }
+  .vitrine-section { padding-top: var(--vitrine-espace); padding-bottom: var(--vitrine-espace); }
   .vitrine-colonne-fixe + .vitrine-colonne-defile { padding-bottom: 1.25rem; }
   .vitrine-probleme { display: grid; justify-items: start; gap: 1.15rem; border-bottom: 1px solid var(--border); }
   .vitrine .vitrine-probleme p { margin-top: 0; max-width: 62ch; }
@@ -286,3 +286,79 @@
 .legale-carte .legale-tableau tr:last-child td { border-bottom: none; }
 .legale-carte .legale-tableau tr:nth-child(even) td { background: var(--surface-alt); }
 .legale-carte .legale-tableau td:first-child { color: var(--texte); font-weight: 650; }
+
+/* Présentation vidéo */
+@layer app {
+  .film { position: relative; min-width: 0; }
+  @media (min-width: 44.01rem) {
+    .film { grid-column: 2; grid-row: 1 / 3; }
+    .vitrine-intro-grille > .hero:first-child { align-self: end; }
+    .vitrine-intro-actions { align-self: start; }
+  }
+  .film-ouvrir {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 16px;
+    background: #0b1f3a;
+    box-shadow: var(--ombre);
+  }
+  .film video, #presentation video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .film-invitation {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: 16% clamp(.85rem, 2vw, 1.65rem) clamp(.85rem, 2vw, 1.65rem);
+    color: white;
+    background: linear-gradient(transparent, rgb(5 20 39 / .82) 75%);
+    font-size: clamp(.95rem, 1.45vw, 1.15rem);
+    font-weight: 700;
+  }
+  .film-duree { font-size: .86em; font-weight: 550; font-variant-numeric: tabular-nums; }
+  .film-pause, #presentation button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: 44px;
+    border: 1px solid rgb(255 255 255 / .5);
+    border-radius: 50%;
+    background: rgb(11 31 58 / .68);
+    color: white;
+  }
+  .film-pause { position: absolute; bottom: clamp(.85rem, 2vw, 1.65rem); right: clamp(.85rem, 2vw, 1.65rem); }
+  .film-pause:not(.en-pause) .lecture, .film-pause.en-pause .pause { display: none; }
+  .film-pause:hover, #presentation button:hover { background: var(--bouton); }
+  .film-ouvrir:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .film-pause:focus-visible, #presentation button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .film-invitation svg { transition: transform .2s ease-out; }
+    .film-ouvrir:is(:hover, :focus-visible) svg { transform: scale(1.09); }
+  }
+  html:has(#presentation[open]) { overflow: hidden; }
+  #presentation {
+    width: min(94vw, 76rem, calc((100dvh - 5rem) * 16 / 9));
+    max-width: none;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+  }
+  #presentation::backdrop { background: rgb(4 14 26 / .93); }
+  #presentation form { display: flex; justify-content: flex-end; padding: 6px; }
+  #presentation video { background: black; border-radius: 9px; }
+  #presentation p { padding: .8rem; }
+  #presentation p a { text-decoration: underline; }
+  #fonctionnalites .vitrine-produit { max-width: 34rem; margin-block: 1.5rem; }
+  @media (max-width: 44rem) {
+    .vitrine-intro-grille { gap: 1.25rem; }
+    .film { width: 100%; max-width: 35rem; }
+    .film-invitation svg { width: 42px; height: 42px; }
+    .film-invitation { gap: .65rem; }
+    #presentation { width: 100%; }
+    #presentation video { border-radius: 0; }
+  }
+}
