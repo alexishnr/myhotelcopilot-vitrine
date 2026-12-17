@@ -179,10 +179,17 @@ if (film && presentation && typeof presentation.showModal === 'function') {
   ouvrir.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    // Le format est choisi une fois à l’ouverture pour garder la lecture en cas de rotation.
+    const telephone = Math.min(screen.width, screen.height) < 600 &&
+      (navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches);
+    const portrait = telephone && Boolean(ouvrir.dataset.portrait);
+    const source = portrait ? ouvrir.dataset.portrait : ouvrir.href;
+    presentation.classList.toggle('portrait', portrait);
+    presentation.querySelector('p a').href = source;
     presentation.showModal();
     actualiserApercu();
     presentation.querySelector('p').hidden = true;
-    video.src = ouvrir.href;
+    video.src = source;
     video.play().catch(() => { /* Les commandes natives restent accessibles. */ });
   });
   video.addEventListener('error', () => { presentation.querySelector('p').hidden = false; });

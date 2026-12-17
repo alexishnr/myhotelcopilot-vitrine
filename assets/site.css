@@ -368,6 +368,8 @@
     background: transparent;
     color: white;
   }
+  #presentation.portrait { width: min(100vw, calc((100dvh - 4rem) * 9 / 16)); }
+  #presentation.portrait video { aspect-ratio: 9 / 16; object-fit: contain; }
   #presentation::backdrop { background: rgb(4 14 26 / .93); }
   #presentation form { display: flex; justify-content: flex-end; padding: 6px; }
   #presentation video { background: black; border-radius: 9px; }
