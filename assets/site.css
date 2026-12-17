@@ -137,7 +137,7 @@
   .vitrine-superposition, .vitrine-fiche-visuels {
     display: grid;
     /* La colonne centrale règle le léger chevauchement des deux vues. */
-    grid-template-columns: 84% 2.5% 13.5%;
+    grid-template-columns: 82% 2.5% 15.5%;
     align-items: end;
   }
   .vitrine-fiche-visuels { grid-template-columns: 81% 2.5% 16.5%; }
