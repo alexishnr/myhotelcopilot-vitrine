@@ -197,3 +197,34 @@ if (film && presentation && typeof presentation.showModal === 'function') {
     actualiserApercu();
   });
 }
+
+/* Les liens restent utilisables sans le lecteur de captures. */
+const detail = document.getElementById('capture-detail');
+if (detail && typeof detail.showModal === 'function') {
+  const cadre = detail.querySelector('div');
+  const image = new Image();
+  cadre.append(image);
+  const zoom = detail.querySelector('[aria-pressed]');
+  function taille(agrandie) {
+    cadre.classList.toggle('agrandie', agrandie);
+    zoom.setAttribute('aria-pressed', String(agrandie));
+    zoom.textContent = agrandie ? 'Zoom −' : 'Zoom +';
+    cadre.scrollTo(0, 0);
+  }
+  document.querySelectorAll('a.capture').forEach(lien => {
+    lien.setAttribute('aria-haspopup', 'dialog');
+    lien.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = lien.href;
+      image.alt = lien.querySelector('img').alt;
+      taille(false);
+      detail.showModal();
+    });
+  });
+  zoom.addEventListener('click', () => taille(!cadre.classList.contains('agrandie')));
+  image.addEventListener('click', () => zoom.click());
+  detail.addEventListener('click', event => {
+    if (event.target === cadre || event.target === detail) detail.close();
+  });
+}
