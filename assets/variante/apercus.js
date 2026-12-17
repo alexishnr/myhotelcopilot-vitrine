@@ -1,4 +1,4 @@
-/* Cette page de test lit les extraits muets uniquement lorsqu’ils sont visibles. */
+/* Lire les extraits muets uniquement lorsqu’ils sont visibles. */
 (() => {
   const dialogue = document.querySelector('#film-detail');
   const grand = dialogue.querySelector('video');
@@ -8,7 +8,7 @@
   const actualiser = () => lecteurs.forEach(fn => fn());
 
   for (const bloc of extraits) {
-    const lien = bloc.querySelector('a');
+    const lien = bloc.querySelector('.extrait-ouvrir');
     const video = bloc.querySelector('video');
     const bouton = bloc.querySelector('.extrait-lire');
     let choix = null;
@@ -109,6 +109,8 @@
     grand.load();
     actualiser();
   });
-  const principal = document.querySelector('#presentation');
-  new MutationObserver(actualiser).observe(principal, { attributes: true, attributeFilter: ['open'] });
+  const observationDialogues = new MutationObserver(actualiser);
+  for (const modal of document.querySelectorAll('#presentation, #capture-detail')) {
+    observationDialogues.observe(modal, { attributes: true, attributeFilter: ['open'] });
+  }
 })();
