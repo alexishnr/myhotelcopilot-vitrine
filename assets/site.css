@@ -114,7 +114,7 @@
   .vitrine-produit { margin: 0; scroll-margin-top: 6rem; }
   .vitrine-produit img, .vitrine-telephone img { width: 100%; display: block; height: auto; border: 2px solid var(--border); box-shadow: var(--ombre); }
   .vitrine-ecran img { border-radius: 14px; }
-  .vitrine-telephone { width: min(100%, 15rem); justify-self: center; }
+  .vitrine-telephone { width: min(100%, 11.5rem); justify-self: center; }
   .vitrine-telephone img { border-radius: 18px; }
   .vitrine-equipes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
   @media (max-width: 52rem) { .vitrine-equipes { grid-template-columns: minmax(0, 1fr); } }
@@ -135,13 +135,24 @@
   @media (max-width: 44rem) { .vitrine-extrait-nettoyage { grid-template-columns: minmax(0,1fr); } }
   .vitrine-fiche img { display: block; }
   .vitrine-fiche figcaption { margin-top: .65rem; }
-  .vitrine-fiche-visuels { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: center; gap: .75rem; }
-  .vitrine-fiche-visuels .vitrine-photo-mobile img { border-radius: 12px; }
-
-  @media (max-width: 44rem) {
-    .vitrine-fiche-visuels { grid-template-columns: minmax(0, 1fr); }
-    .vitrine-fiche-visuels .vitrine-photo-mobile { width: min(75%, 14rem); justify-self: center; }
+  .vitrine-superposition, .vitrine-fiche-visuels {
+    display: grid;
+    grid-template-columns: repeat(100, minmax(0, 1fr));
+    align-items: center;
   }
+  .vitrine-superposition .vitrine-ecran, .vitrine-fiche-visuels > :first-child { grid-column: 1 / 81; grid-row: 1; }
+  .tableau-mobile, .vitrine-photo-mobile { grid-column: 78 / -1; grid-row: 1; position: relative; }
+  .vitrine-superposition .tableau-mobile { align-self: end; }
+  .vitrine-fiche-visuels > :first-child { grid-column-end: 77; }
+  .vitrine-fiche-visuels .vitrine-photo-mobile { grid-column-start: 74; align-self: end; margin-bottom: 2%; }
+  .tableau-mobile img, .vitrine-fiche-visuels .vitrine-photo-mobile img {
+    width: 100%; height: auto;
+    border-radius: clamp(.55rem, 1.25vw, 1rem);
+    border: 2px solid var(--border);
+    box-shadow: -5px 8px 18px rgb(0 0 0 / .14);
+    background: var(--page);
+  }
+  .vitrine-superposition a:focus-visible, .vitrine-fiche-visuels a:focus-visible { z-index: 1; }
   .vitrine-conversation figcaption, .vitrine-fiche figcaption { color: var(--muted); font-size: .8rem; }
   .vitrine-section { padding-top: var(--vitrine-espace); padding-bottom: var(--vitrine-espace); }
   .vitrine-colonne-fixe + .vitrine-colonne-defile { padding-bottom: 1.25rem; }
