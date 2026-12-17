@@ -13,6 +13,9 @@
     const bouton = bloc.querySelector('.extrait-lire');
     let choix = null;
     let visible = false;
+    function afficherImage() {
+      if (!video.poster) video.poster = video.dataset.poster;
+    }
     const auto = () => !reduire.matches && !navigator.connection?.saveData;
     const etat = () => {
       bloc.classList.toggle('en-lecture', !video.paused);
@@ -20,6 +23,7 @@
     };
     function lire(demande) {
       if (demande !== undefined) visible = demande;
+      if (visible && !(choix ?? auto()) && !video.src) afficherImage();
       if (!(choix ?? auto()) || !visible || document.hidden || document.querySelector('dialog[open]')) {
         video.pause();
         return;
@@ -29,16 +33,23 @@
       video.play().catch(etat);
     }
     lecteurs.set(bloc, lire);
+    video.addEventListener('error', () => {
+      choix = false;
+      afficherImage();
+      etat();
+    });
     video.addEventListener('playing', etat);
     video.addEventListener('pause', etat);
     bouton.addEventListener('click', () => {
-      choix = video.paused;
+      choix = video.paused || Boolean(video.error);
+      if (video.error) video.removeAttribute('src');
       lire(true);
     });
     function agrandir() {
       if (!dialogue.showModal) { location.href = lien.href; return; }
       grand.src = lien.href;
-      grand.poster = video.poster;
+      if (video.poster) grand.poster = video.poster;
+      else grand.removeAttribute('poster');
       grand.setAttribute('aria-label', video.getAttribute('aria-label'));
       dialogue.showModal();
       actualiser();
@@ -58,6 +69,8 @@
       for (const e of entrees) lecteurs.get(e.target)(e.intersectionRatio >= .24);
     }, { threshold: [0, .24] });
     extraits.forEach(bloc => observation.observe(bloc));
+  } else {
+    document.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; });
   }
   document.addEventListener('visibilitychange', actualiser);
   reduire.addEventListener('change', actualiser);
