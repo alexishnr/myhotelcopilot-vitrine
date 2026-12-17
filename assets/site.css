@@ -151,6 +151,13 @@
     box-shadow: -5px 8px 18px rgb(0 0 0 / .14);
     background: var(--page);
   }
+  :is(.tableau-mobile, .vitrine-telephone, .vitrine-photo-mobile).capture img {
+    aspect-ratio: 474 / 1030;
+    object-fit: contain;
+    border: 0;
+    outline: 2px solid var(--border);
+    outline-offset: -2px;
+  }
   .vitrine-superposition a:focus-visible, .vitrine-fiche-visuels a:focus-visible { z-index: 1; }
   .vitrine-conversation figcaption, .vitrine-fiche figcaption { color: var(--muted); font-size: .8rem; }
   .vitrine-section { padding-top: var(--vitrine-espace); padding-bottom: var(--vitrine-espace); }
