@@ -13,6 +13,34 @@
     const bouton = bloc.querySelector('.extrait-lire');
     let choix = null;
     let visible = false;
+    // Le même fichier court alimente l’aperçu et le lecteur agrandi.
+    let attente;
+    let nouvelleTentative = 0;
+    async function charger() {
+      if (video.src || attente || Date.now() < nouvelleTentative) return;
+      attente = true;
+      try {
+        const reponse = await fetch(lien.href);
+        if (!reponse.ok) {
+          if (reponse.status === 429) {
+            const delai = reponse.headers.get('Retry-After');
+            const attenteMs = Number(delai) * 1000 || Date.parse(delai) - Date.now() || 15000;
+            nouvelleTentative = Date.now() + Math.max(15000, attenteMs);
+          }
+          throw new Error('Vidéo indisponible');
+        }
+        video.src = URL.createObjectURL(await reponse.blob());
+        lire();
+      } catch {
+        afficherImage();
+        if (nouvelleTentative && !bloc.dataset.reessai) {
+          bloc.dataset.reessai = '1';
+          setTimeout(() => lire(), Math.max(0, nouvelleTentative - Date.now()) + 100);
+        }
+      } finally {
+        attente = false;
+      }
+    }
     function afficherImage() {
       if (!video.poster) video.poster = video.dataset.poster;
     }
@@ -28,7 +56,7 @@
         video.pause();
         return;
       }
-      if (!video.src) video.src = lien.href;
+      if (!video.src) { charger(); return; }
       video.muted = true;
       video.play().catch(etat);
     }
@@ -47,7 +75,7 @@
     });
     function agrandir() {
       if (!dialogue.showModal) { location.href = lien.href; return; }
-      grand.src = lien.href;
+      grand.src = video.src || lien.href;
       if (video.poster) grand.poster = video.poster;
       else grand.removeAttribute('poster');
       grand.setAttribute('aria-label', video.getAttribute('aria-label'));
