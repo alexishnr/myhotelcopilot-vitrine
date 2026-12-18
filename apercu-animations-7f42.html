@@ -12,10 +12,10 @@
 <meta property="og:image" content="https://myhotelcopilot.com/assets/visuels/tableau-de-bord.png?v=0441">
 <link rel="canonical" href="https://myhotelcopilot.com/">
 <link rel="icon" href="assets/copilot.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=20261218portrait">
-<script src="assets/site.js?v=20261218portrait" defer></script>
-<link rel="stylesheet" href="assets/variante/apercus.css">
-<script src="assets/variante/apercus.js?v=3" defer></script>
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/film/accueil.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=20261218perf1">
+<script src="assets/site.js?v=20261218perf1" defer></script>
 </head>
 <body><div class="vitrine" id="haut"><a class="vitrine-evitement" href="#contenu">Aller au contenu</a>
 <header class="vitrine-entete">
@@ -29,7 +29,7 @@
 <div class="hero"><p class="eyebrow">Le logiciel opérationnel conçu pour les hôtels</p><h1>Votre hôtel.<br>Vos équipes.<br>Un seul outil.</h1></div>
 <div class="film">
   <a class="film-ouvrir" data-portrait="assets/film/my-hotel-copilot-portrait.mp4" href="assets/film/my-hotel-copilot-fr.mp4?v=notif2" aria-label="Voir la vidéo de présentation de My Hotel Copilot, 2 minutes 55 secondes">
-    <video id="apercu" width="960" height="540" poster="assets/film/accueil.webp" data-src="assets/film/apercu.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+    <video id="apercu" width="960" height="540" poster="assets/film/accueil.webp" data-src="assets/film/apercu.mp4?v=2" data-av1="assets/film/apercu-av1.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
     <span class="film-invitation">
       <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="white"/><path d="M19 15.8Q19 14.3 20.5 15L34 23Q35.5 24 34 25L20.5 33Q19 33.7 19 32.2Z" fill="#0B1F3A"/></svg>
       Voir la vidéo <span class="film-duree">2:55</span>
@@ -40,7 +40,7 @@
   </button>
 </div>
 <dialog id="presentation" aria-label="Présentation de My Hotel Copilot">
-  <form method="dialog"><button autofocus aria-label="Fermer la vidéo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button></form>
+  <form method="dialog"><button aria-label="Fermer la vidéo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button></form>
   <video width="1920" height="1080" controls playsinline preload="none" poster="assets/film/accueil.webp" aria-label="Une journée avec My Hotel Copilot">
     <track kind="captions" srclang="fr" label="Français" src="assets/film/my-hotel-copilot-fr.vtt?v=notif2">
   </video>
@@ -106,7 +106,7 @@
 <div><p class="eyebrow">Messagerie d’équipe</p><h2>De la chambre à la réception</h2><p>Un lit bébé est demandé pour la chambre 228. La réception prévient l’équipe dans la messagerie et le ménage confirme qu’il s’en occupe.</p></div>
 <figure><div class="extrait extrait-messages">
   <a href="assets/variante/messages.mp4" class="extrait-ouvrir" aria-label="Agrandir la conversation">
-    <video id="film-messages" width="1280" height="870" muted playsinline loop preload="none" data-poster="assets/visuels/messagerie.png?v=0441" aria-label="L’équipe organise la préparation d’un lit bébé et confirme l’heure d’arrivée."></video>
+    <video id="film-messages" width="1280" height="870" muted playsinline loop preload="none" data-poster="assets/visuels/messagerie.webp?v=0441" aria-label="L’équipe organise la préparation d’un lit bébé et confirme l’heure d’arrivée."></video>
   </a>
   <div class="extrait-actions" hidden>
     <button class="extrait-lire" aria-controls="film-messages" aria-label="Lire la vidéo">
@@ -125,7 +125,7 @@
 <figure class="vitrine-fiche">
 <div class="videos-fiche"><div class="extrait extrait-fiche">
   <a href="assets/variante/fiche.mp4" class="extrait-ouvrir" aria-label="Agrandir la fiche de nettoyage">
-    <video id="film-fiche" width="912" height="1232" muted playsinline loop preload="none" data-poster="assets/visuels/fiche-nettoyage.png?v=0441" aria-label="La réception consulte la chambre nettoyée puis la photo de la lampe en panne."></video>
+    <video id="film-fiche" width="912" height="1232" muted playsinline loop preload="none" data-poster="assets/visuels/fiche-nettoyage.webp?v=0441" aria-label="La réception consulte la chambre nettoyée puis la photo de la lampe en panne."></video>
   </a>
   <div class="extrait-actions" hidden>
     <button class="extrait-lire" aria-controls="film-fiche" aria-label="Lire la vidéo">
@@ -138,7 +138,7 @@
   </div>
 </div><div class="extrait extrait-chambre">
   <a href="assets/variante/chambre.mp4" class="extrait-ouvrir" aria-label="Agrandir la prise de vue">
-    <video id="film-chambre" width="660" height="1434" muted playsinline loop preload="none" data-poster="assets/visuels/prise-photo.png?v=0441" aria-label="Le ménage prend la photo obligatoire de la chambre et vérifie son ajout dans la fiche."></video>
+    <video id="film-chambre" width="660" height="1434" muted playsinline loop preload="none" data-poster="assets/visuels/prise-photo.webp?v=0441" aria-label="Le ménage prend la photo obligatoire de la chambre et vérifie son ajout dans la fiche."></video>
   </a>
   <div class="extrait-actions" hidden>
     <button class="extrait-lire" aria-controls="film-chambre" aria-label="Lire la vidéo">
